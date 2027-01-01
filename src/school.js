@@ -1,19 +1,31 @@
 // ─────────────────────────────────────────────────────────────
 // ALL SCHOOL DETAILS LIVE HERE. Edit this file, nothing else.
-// Everything marked SAMPLE must be replaced before going live.
+// Parts marked SAMPLE are made up. They stay hidden until confirmed below.
 // ─────────────────────────────────────────────────────────────
 
+// Replace the SAMPLE details of a part with real ones, then change it to true.
+export const confirmed = {
+  academics: false, // classes offered
+  iitProgramme: false, // class groups, timetable and tests
+  labs: false,
+  playground: false,
+  culture: false,
+  transport: false, // routes, timings and safety features
+  schoolEvents: false, // Annual Day and Sports Day
+}
+
+// Anything left empty here is not shown on the website.
 export const school = {
   name: 'CHA Group of Schools', // also change <title> in index.html
-  address: ['Door number, Street name', 'Area, City', 'State, PIN code'], // SAMPLE
-  phone: '+91 00000 00000', // SAMPLE
-  email: 'office@yourschool.in', // SAMPLE
+  address: [], // e.g. ['12-3, Main Road', 'Area, City', 'State, PIN code']
+  phone: '', // e.g. '+91 98765 43210'
+  email: '',
   // Country code + number, digits only, e.g. '919876543210'.
-  // While empty, WhatsApp opens and asks who to send the message to.
+  // While empty, the WhatsApp buttons and enquiry form are hidden.
   whatsapp: '',
-  // Handle without the @, e.g. 'myschool'. While empty, opens instagram.com.
+  // Handle without the @, e.g. 'myschool'.
   instagram: '',
-  officeHours: 'Monday to Saturday, 9:00 am to 4:30 pm', // SAMPLE
+  officeHours: '', // e.g. 'Monday to Saturday, 9:00 am to 4:30 pm'
 }
 
 export const whatsappLink = (text) =>
@@ -24,16 +36,19 @@ export const mapLink = `https://www.google.com/maps/search/?api=1&query=${encode
 )}`
 export const defaultMessage = `Hello ${school.name}, I would like to know more about admissions.`
 
+const { academics, labs: labsOk, playground, culture: cultureOk, transport } = confirmed
+export const allConfirmed = academics && labsOk && playground && cultureOk && transport
 export const navLinks = [
-  ['Academics', 'academics'],
+  academics && ['Academics', 'academics'],
   ['IIT-JEE', 'iit'],
-  ['Labs', 'labs'],
-  ['Playground', 'playground'],
+  !allConfirmed && ['Life at school', 'campus'],
+  labsOk && ['Labs', 'labs'],
+  playground && ['Playground', 'playground'],
   ['Events', 'events'],
-  ['Culture', 'culture'],
-  ['Transport', 'transport'],
+  cultureOk && ['Culture', 'culture'],
+  transport && ['Transport', 'transport'],
   ['Contact', 'contact'],
-]
+].filter(Boolean)
 
 // SAMPLE: match these to what your school offers
 export const stages = [
@@ -106,16 +121,16 @@ export const sports = [
 ]
 
 // month is 1 to 12. Without a day, only the month is shown.
-// National days are real dates; items without a day are SAMPLE.
+// Items marked sample stay hidden until confirmed.schoolEvents is true.
 export const events = [
-  { month: 1, day: 26, name: 'Republic Day', kind: 'National', text: 'Flag hoisting, parade and patriotic songs.' },
-  { month: 2, day: 28, name: 'National Science Day', kind: 'Science', text: 'Students run the labs and explain their projects to parents.' },
-  { month: 6, day: 21, name: 'International Yoga Day', kind: 'Sports', text: 'The whole school on the field, early in the morning.' },
-  { month: 8, day: 15, name: 'Independence Day', kind: 'National', text: 'Flag hoisting, speeches and sweets.' },
-  { month: 9, day: 5, name: 'Teachers’ Day', kind: 'Culture', text: 'Senior students take the classes for a day.' },
-  { month: 11, day: 14, name: 'Children’s Day', kind: 'Culture', text: 'Games, a fancy-dress show and no homework.' },
-  { month: 12, name: 'Annual Day', kind: 'Culture', text: 'Dance, drama and prizes on the main stage.' },
-  { month: 12, name: 'Sports Day', kind: 'Sports', text: 'Four houses, one trophy.' },
+  { month: 1, day: 26, name: 'Republic Day', kind: 'National', text: 'The Constitution of India came into force on this day in 1950.' },
+  { month: 2, day: 28, name: 'National Science Day', kind: 'Science', text: 'Marks the discovery of the Raman effect in 1928.' },
+  { month: 6, day: 21, name: 'International Yoga Day', kind: 'Sports', text: 'Observed around the world since 2015.' },
+  { month: 8, day: 15, name: 'Independence Day', kind: 'National', text: 'India became independent on this day in 1947.' },
+  { month: 9, day: 5, name: 'Teachers’ Day', kind: 'Culture', text: 'The birthday of Dr. Sarvepalli Radhakrishnan.' },
+  { month: 11, day: 14, name: 'Children’s Day', kind: 'Culture', text: 'The birthday of Jawaharlal Nehru.' },
+  { sample: true, month: 12, name: 'Annual Day', kind: 'Culture', text: 'Dance, drama and prizes on the main stage.' },
+  { sample: true, month: 12, name: 'Sports Day', kind: 'Sports', text: 'Four houses, one trophy.' },
 ]
 
 // SAMPLE

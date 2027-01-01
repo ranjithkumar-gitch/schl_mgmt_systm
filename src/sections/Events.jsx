@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { events } from '../school.js'
+import { confirmed, events as allEvents } from '../school.js'
+
+const events = allEvents.filter((e) => !e.sample || confirmed.schoolEvents)
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const kinds = ['All', ...new Set(events.map((e) => e.kind))]
@@ -23,7 +25,7 @@ export default function Events() {
     <section className="section tint" id="events">
       <div className="wrap">
         <div className="events-head">
-          <h2>The school year</h2>
+          <h2>{confirmed.schoolEvents ? 'The school year' : 'Important days'}</h2>
           <div className="filters" role="group" aria-label="Filter events">
             {kinds.map((k) => (
               <button key={k} aria-pressed={k === kind} onClick={() => setKind(k)}>{k}</button>

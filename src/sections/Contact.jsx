@@ -3,6 +3,8 @@ import { defaultMessage, instagramLink, mapLink, navLinks, school, whatsappLink 
 
 const classes = ['Nursery', 'LKG', 'UKG', ...Array.from({ length: 12 }, (_, i) => `Class ${i + 1}`)]
 
+const hasContact = school.address.length > 0 || [school.phone, school.email, school.whatsapp, school.instagram].some(Boolean)
+
 export default function Contact() {
   // No server needed: the form opens WhatsApp with the message already written.
   const submit = (e) => {
@@ -23,24 +25,25 @@ export default function Contact() {
     <section className="section dark contact" id="contact">
       <div className="wrap contact-grid">
         <div>
-          <h2>Come and see the campus</h2>
-          <address>
+          <h2>{hasContact ? 'Come and see the campus' : 'Contact us'}</h2>
+          {!hasContact && <p className="lead">Our address, phone number, WhatsApp and Instagram will be added here soon.</p>}
+          {school.address.length > 0 && <><address>
             <strong>{school.name}</strong>
             {school.address.map((l) => <span key={l}>{l}</span>)}
           </address>
-          <p><a href={mapLink} target="_blank" rel="noreferrer">Open in Google Maps</a></p>
+          <p><a href={mapLink} target="_blank" rel="noreferrer">Open in Google Maps</a></p></>}
           <dl className="reach">
-            <div><dt>Phone</dt><dd><a href={`tel:${school.phone.replace(/\s/g, '')}`}>{school.phone}</a></dd></div>
-            <div><dt>Email</dt><dd><a href={`mailto:${school.email}`}>{school.email}</a></dd></div>
-            <div><dt>Office</dt><dd>{school.officeHours}</dd></div>
+            {school.phone && <div><dt>Phone</dt><dd><a href={`tel:${school.phone.replace(/\s/g, '')}`}>{school.phone}</a></dd></div>}
+            {school.email && <div><dt>Email</dt><dd><a href={`mailto:${school.email}`}>{school.email}</a></dd></div>}
+            {school.officeHours && <div><dt>Office</dt><dd>{school.officeHours}</dd></div>}
           </dl>
           <div className="social">
-            <a href={whatsappLink(defaultMessage)} target="_blank" rel="noreferrer"><WhatsAppIcon /> WhatsApp</a>
-            <a href={instagramLink} target="_blank" rel="noreferrer"><InstagramIcon /> Instagram</a>
+            {school.whatsapp && <a href={whatsappLink(defaultMessage)} target="_blank" rel="noreferrer"><WhatsAppIcon /> WhatsApp</a>}
+            {school.instagram && <a href={instagramLink} target="_blank" rel="noreferrer"><InstagramIcon /> Instagram</a>}
           </div>
         </div>
 
-        <form onSubmit={submit}>
+        {school.whatsapp && <form onSubmit={submit}>
           <h3>Admission enquiry</h3>
           <label>Parent’s name<input name="parent" required autoComplete="name" /></label>
           <label>Class applying for
@@ -53,7 +56,7 @@ export default function Contact() {
           <label className="check"><input type="checkbox" name="bus" /> Needs the school bus</label>
           <label>Anything else? (optional)<textarea name="message" rows="3" /></label>
           <button className="btn btn-gold">Send on WhatsApp</button>
-        </form>
+        </form>}
       </div>
       <footer className="wrap">
         <span className="brand"><Logo />{school.name}</span>

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { gsap, useGSAP, MOTION_OK } from '../gsap.js'
-import { iitRoad, iitStages } from '../school.js'
+import { confirmed, iitRoad, iitStages } from '../school.js'
 
 export default function Iit() {
   const root = useRef(null)
@@ -38,6 +38,8 @@ export default function Iit() {
   return (
     <section className="section dark" id="iit" ref={root}>
       <div className="wrap">
+        {confirmed.iitProgramme ? (
+          <>
         <h2 className="h-wide">IIT-JEE, taught inside school</h2>
         <p className="lead">One timetable, one set of teachers, and evenings at home. Pick your child’s class to see how the programme works.</p>
 
@@ -60,8 +62,14 @@ export default function Iit() {
             </dl>
           </div>
         </div>
-
-        <h3 className="road-title">How a student gets into an IIT</h3>
+            <h3 className="road-title">How a student gets into an IIT</h3>
+          </>
+        ) : (
+          <>
+            <h2 className="h-wide">How a student gets into an IIT</h2>
+            <p className="lead">Four steps, from Class 12 boards to a seat. Details of our own IIT-JEE programme will be added soon.</p>
+          </>
+        )}
         <div className="road-wrap">
         <div className="road-line" aria-hidden="true"><div className="road-fill" /></div>
         <ol className="road">

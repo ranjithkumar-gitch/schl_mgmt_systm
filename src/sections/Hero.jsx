@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP, MOTION_OK } from '../gsap.js'
 import { BusArt } from '../components/Icons.jsx'
-import { defaultMessage, whatsappLink } from '../school.js'
+import { defaultMessage, school, whatsappLink } from '../school.js'
 
 const Tree = ({ x, y, s = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -29,7 +29,6 @@ export default function Hero() {
         .from('.bus-in', { x: -520, duration: 2.4 }, 0.5)
 
       gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: 0.6 } })
-        .to('.sun-drift', { y: -130, ease: 'none' }, 0)
         .to('.hills', { y: 50, ease: 'none' }, 0)
         .to('.bus-drive', { x: 1000, ease: 'none' }, 0)
     })
@@ -43,19 +42,19 @@ export default function Hero() {
             <span className="line"><span>A whole childhood,</span></span>
             <span className="line"><span>and a clear road to IIT.</span></span>
           </h1>
-          <p>Classrooms, labs, playgrounds and IIT-JEE preparation on one campus, from Nursery to Class 12.</p>
+          <p>General academics and IIT-JEE preparation, with labs, playgrounds and cultural activities.</p>
           <div className="actions">
-            <a className="btn btn-gold" href={whatsappLink(defaultMessage)} target="_blank" rel="noreferrer">Ask about admission</a>
-            <a className="btn btn-line" href="#iit">See the IIT programme</a>
+            {school.whatsapp && <a className="btn btn-gold" href={whatsappLink(defaultMessage)} target="_blank" rel="noreferrer">Ask about admission</a>}
+            <a className={`btn ${school.whatsapp ? 'btn-line' : 'btn-gold'}`} href="#iit">See the road to IIT</a>
           </div>
         </div>
 
         <svg className="scene" viewBox="0 0 1440 620" role="img" aria-label="The school at sunrise with a yellow school bus arriving">
-          <g className="sun-drift"><g className="sun">
+          <g className="sun">
             <circle cx="900" cy="300" r="290" fill="#0b4d51" />
             <circle cx="900" cy="300" r="225" fill="#1b6160" />
             <circle cx="900" cy="300" r="160" fill="#f5a81c" />
-          </g></g>
+          </g>
           <g className="hills">
             <path d="M-20 430Q180 300 420 400T860 380T1240 350T1470 400V700H-20z" fill="#0a4a4b" />
             <path d="M-20 480Q240 390 520 460T1060 440T1470 460V700H-20z" fill="#0a5a55" />
@@ -65,8 +64,10 @@ export default function Hero() {
             <path d="M628 318h544v16H628z" fill="#d9452b" />
             <path d="M830 270h140v250H830z" fill="#fffaf0" />
             <path d="M816 272l84-54 84 54z" fill="#d9452b" />
-            <path d="M900 218v-58" stroke="#f4efe6" strokeWidth="4" />
-            <path d="M902 161h42v9h-42z" fill="#ff9933" /><path d="M902 170h42v9h-42z" fill="#fff" /><path d="M902 179h42v9h-42z" fill="#138808" />
+            {/* The flag flies above the sun so its saffron stripe stays visible */}
+            <path d="M900 220V84" stroke="#f4efe6" strokeWidth="4" strokeLinecap="round" />
+            <path d="M902 88h54v12h-54z" fill="#ff9933" /><path d="M902 100h54v12h-54z" fill="#fff" /><path d="M902 112h54v12h-54z" fill="#138808" />
+            <circle cx="929" cy="106" r="4.5" fill="none" stroke="#000080" strokeWidth="1.5" /><circle cx="929" cy="106" r="1.2" fill="#000080" />
             <circle cx="900" cy="306" r="19" fill="#053b3f" />
             <path d="M900 294v12l8 5" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" />
             <Windows x={662} y={358} cols={5} rows={2} gapX={32} gapY={62} />
