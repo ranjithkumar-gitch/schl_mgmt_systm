@@ -1,0 +1,6 @@
+
+# React / Vite
+node_modules/
+dist/
+._*
+.DS_Store
